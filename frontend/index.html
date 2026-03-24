@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewAI - Smart Interview Coach</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-microphone-alt"></i>
+            <span>InterviewAI</span>
+        </div>
+        <div class="nav-tagline">Holistic Interview Intelligence</div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section id="heroSection" class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">AI-Powered Interview Coach</div>
+                <h1>Master Your <span class="gradient-text">Interview Skills</span></h1>
+                <p class="hero-subtitle">
+                    Practice unlimited mock interviews with real-time AI analysis of your 
+                    <strong>verbal</strong> and <strong>non-verbal</strong> communication
+                </p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-infinity"></i></div>
+                        <h4>Unlimited Questions</h4>
+                        <p>Keep practicing as long as you want</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+                        <h4>Aggregate Analysis</h4>
+                        <p>Get overall performance report</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-download"></i></div>
+                        <h4>Download Report</h4>
+                        <p>Save your performance report</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                        <h4>AI Feedback</h4>
+                        <p>Actionable improvement tips</p>
+                    </div>
+                </div>
+
+                <!-- Duration Selection -->
+                <div class="duration-section">
+                    <label>Answer Duration per Question:</label>
+                    <div class="duration-options" id="durationOptions">
+                        <button class="duration-btn" data-duration="15">15 sec</button>
+                        <button class="duration-btn active" data-duration="30">30 sec</button>
+                        <button class="duration-btn" data-duration="60">1 min</button>
+                    </div>
+                </div>
+
+                <button id="startBtn" class="cta-button">
+                    <i class="fas fa-play"></i>
+                    Start Interview Session
+                </button>
+
+                <!-- Interview History -->
+                <div id="historySection" class="history-section hidden">
+                    <h3><i class="fas fa-history"></i> Recent Sessions</h3>
+                    <div id="historyContainer" class="history-container">
+                        <!-- History items will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Question Display Section -->
+        <section id="questionSection" class="question-section hidden">
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-counter">
+                        <span class="counter-label">Question</span>
+                        <span id="questionNumber" class="counter-value">#1</span>
+                    </div>
+                    <div id="prepTimer" class="prep-timer">10</div>
+                </div>
+                
+                <div class="question-body">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p id="questionText" class="question-text"></p>
+                </div>
+
+                <div class="question-tips">
+                    <h4><i class="fas fa-lightbulb"></i> Remember:</h4>
+                    <div class="tips-row">
+                        <span><i class="fas fa-eye"></i> Eye contact</span>
+                        <span><i class="fas fa-user"></i> Good posture</span>
+                        <span><i class="fas fa-comment"></i> Clear speech</span>
+                    </div>
+                </div>
+
+                <div class="question-actions">
+                    <button id="skipPrepBtn" class="action-btn secondary">
+                        Skip Prep <i class="fas fa-forward"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recording Section -->
+        <section id="recordSection" class="record-section hidden">
+            <div class="record-container">
+                <div class="record-header">
+                    <div class="question-badge">
+                        Question <span id="recordQuestionNum">#1</span>
+                    </div>
+                    <div id="recordTimer" class="record-timer-large">30</div>
+                </div>
+
+                <div class="video-wrapper">
+                    <video id="videoPreview" autoplay muted playsinline></video>
+                    <div class="video-overlay">
+                        <div class="recording-indicator">
+                            <span class="rec-dot"></span> RECORDING
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="current-question-box">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="recordingQuestion"></p>
+                </div>
+
+                <div class="record-actions">
+                    <button id="endEarlyBtn" class="action-btn danger">
+                        <i class="fas fa-stop"></i> End Answer Early
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Answer Complete Section -->
+        <section id="answerCompleteSection" class="answer-complete-section hidden">
+            <div class="answer-complete-card">
+                <div class="complete-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Answer Recorded!</h2>
+                <p>Question <span id="completedQuestionNum">#1</span> completed</p>
+                
+                <div class="quick-stats" id="quickStats">
+                    <!-- Quick stats will be inserted here -->
+                </div>
+
+                <div class="next-actions">
+                    <button id="nextQuestionBtn" class="cta-button">
+                        <i class="fas fa-arrow-right"></i> Next Question
+                    </button>
+                    <button id="endInterviewBtn" class="action-btn success">
+                        <i class="fas fa-flag-checkered"></i> End Interview & See Results
+                    </button>
+                </div>
+
+                <p class="answered-count">
+                    <i class="fas fa-list-check"></i> 
+                    You've answered <span id="totalAnswered">1</span> question(s) so far
+                </p>
+            </div>
+        </section>
+
+        <!-- Analyzing Section -->
+        <section id="analyzingSection" class="analyzing-section hidden">
+            <div class="analyzing-content">
+                <div class="analyzing-animation">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h2 id="analyzingTitle">Analyzing Your Answer...</h2>
+                <p id="analyzingSubtitle">Processing speech and body language</p>
+            </div>
+        </section>
+
+        <!-- Final Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="results-header">
+                <h2><i class="fas fa-trophy"></i> Interview Complete!</h2>
+                <div class="header-actions">
+                    <button id="downloadBtn" class="action-btn primary">
+                        <i class="fas fa-download"></i> Download Report
+                    </button>
+                    <button id="newSessionBtn" class="action-btn secondary">
+                        <i class="fas fa-redo"></i> New Interview
+                    </button>
+                </div>
+            </div>
+
+            <!-- Session Summary -->
+            <div class="session-summary">
+                <div class="summary-stat">
+                    <span class="stat-value" id="totalQuestions">0</span>
+                    <span class="stat-label">Questions</span>
+                </div>
+                <div class="summary-stat">
+                    <span class="stat-value" id="totalDuration">0</span>
+                    <span class="stat-label">Minutes</span>
+                </div>
+                <div class="summary-stat highlight">
+                    <span class="stat-value" id="overallScore">0%</span>
+                    <span class="stat-label">Overall Score</span>
+                </div>
+            </div>
+
+            <!-- Score Ring -->
+            <div class="score-overview">
+                <div class="main-score">
+                    <div class="score-ring" id="mainScoreRing">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="score-bg" cx="50" cy="50" r="45"/>
+                            <circle class="score-progress" cx="50" cy="50" r="45" id="scoreCircle"/>
+                        </svg>
+                        <div class="score-value">
+                            <span id="scoreValue">0</span>%
+                        </div>
+                    </div>
+                    <p id="scoreMessage" class="score-message">Calculating...</p>
+                </div>
+            </div>
+
+            <!-- Aggregated Metrics -->
+            <div class="metrics-section">
+                <h3><i class="fas fa-microphone-alt"></i> Speech Analysis Summary</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon speech"><i class="fas fa-tachometer-alt"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Avg. Speech Rate</span>
+                            <span class="metric-value" id="avgWpm">-- WPM</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon confidence"><i class="fas fa-chart-line"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Confidence Level</span>
+                            <span class="metric-value" id="dominantConfidence">--</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon filler"><i class="fas fa-comment-slash"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Total Fillers</span>
+                            <span class="metric-value" id="totalFillers">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-section">
+                <h3><i class="fas fa-video"></i> Body Language Summary</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon eye"><i class="fas fa-eye"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Avg. Eye Contact</span>
+                            <span class="metric-value" id="avgEyeContact">--%</span>
+                        </div>
+                        <div class="metric-rating" id="eyeRating">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon expression"><i class="fas fa-smile"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Expression</span>
+                            <span class="metric-value" id="commonExpression">--</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon posture"><i class="fas fa-user"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Avg. Posture</span>
+                            <span class="metric-value" id="avgPosture">--</span>
+                        </div>
+                        <div class="metric-rating" id="postureRating">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question-by-Question Results -->
+            <div class="questions-breakdown">
+                <h3><i class="fas fa-list-ol"></i> Question by Question</h3>
+                <div id="questionsContainer" class="questions-container">
+                    <!-- Individual questions will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Feedback Section -->
+            <div class="feedback-section">
+                <h3><i class="fas fa-lightbulb"></i> Actionable Feedback</h3>
+                <div id="feedbackContainer" class="feedback-container">
+                    <!-- Feedback items will be inserted here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>InterviewAI - Holistic Interview Intelligence | Built for PS4 Challenge</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
